@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop — Floral Fusion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<div class="page-banner"><div class="wrap">
+  <div class="breadcrumb"><a href="index.html">Home</a> / Shop</div>
+  <span class="eyebrow">The Full Collection</span>
+  <h1 class="display" style="font-size:clamp(30px,4.4vw,50px); margin-top:10px;">Handmade, Piece by Piece</h1>
+</div></div>
+
+<section class="band-cream">
+  <div class="wrap shop-layout">
+    <aside class="filters">
+      <div class="filter-group"><h5>Category</h5><div id="category-filters"></div></div>
+      <div class="filter-group"><h5>Personalisable</h5>
+        <button class="filter-btn" id="personalize-filter">Only personalisable pieces</button></div>
+      <div class="filter-group"><h5>Availability</h5>
+        <button class="filter-btn" id="instock-filter">Hide sold-out pieces</button></div>
+    </aside>
+    <div>
+      <div class="results-bar">
+        <span id="results-count"></span>
+        <select class="sort-select" id="sort-select" aria-label="Sort">
+          <option value="featured">Sort: Featured</option><option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option><option value="name">Name: A–Z</option>
+        </select>
+      </div>
+      <div class="product-grid" id="shop-grid"><p class="loading">Loading pieces…</p></div>
+    </div>
+  </div>
+</section>
+<div id="site-footer"></div>
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  let ALL = [], activeCategory = "All", personalizeOnly = false, inStockOnly = false;
+
+  function buildCategories() {
+    const cats = ["All", ...new Set(ALL.map((p) => p.category))];
+    const wrap = document.getElementById("category-filters");
+    wrap.innerHTML = "";
+    cats.forEach((cat) => {
+      const b = document.createElement("button");
+      b.className = "filter-btn" + (cat === activeCategory ? " active" : "");
+      b.textContent = cat;
+      b.addEventListener("click", () => { activeCategory = cat; buildCategories(); render(); });
+      wrap.appendChild(b);
+    });
+  }
+
+  function render() {
+    let list = ALL.filter((p) => activeCategory === "All" || p.category === activeCategory);
+    if (personalizeOnly) list = list.filter((p) => p.personalize && p.personalize.length);
+    if (inStockOnly) list = list.filter((p) => p.stock > 0);
+    const sort = document.getElementById("sort-select").value;
+    if (sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
+    if (sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
+    if (sort === "name") list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+    document.getElementById("results-count").textContent = `${list.length} piece${list.length !== 1 ? "s" : ""}`;
+    document.getElementById("shop-grid").innerHTML = list.length
+      ? list.map(productCardHtml).join("")
+      : '<p class="loading">No pieces match those filters yet — try clearing one.</p>';
+  }
+
+  document.getElementById("personalize-filter").addEventListener("click", function () { personalizeOnly = !personalizeOnly; this.classList.toggle("active", personalizeOnly); render(); });
+  document.getElementById("instock-filter").addEventListener("click", function () { inStockOnly = !inStockOnly; this.classList.toggle("active", inStockOnly); render(); });
+  document.getElementById("sort-select").addEventListener("change", render);
+
+  api("/products").then((p) => { ALL = p; buildCategories(); render(); })
+    .catch(() => { document.getElementById("shop-grid").innerHTML = '<p class="loading">We couldn\'t load the shop just now. Please refresh.</p>'; });
+</script>
+</body>
+</html>

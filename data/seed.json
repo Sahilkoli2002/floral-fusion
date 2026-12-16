@@ -1,0 +1,235 @@
+[
+  {
+    "id": "pressed-frame",
+    "name": "Pressed Wildflower Frame",
+    "category": "Wall Art",
+    "price": 58,
+    "stock": 18,
+    "tag": "Best Seller",
+    "swatch": "linear-gradient(150deg,#f6e3d3,#e3b7a4)",
+    "image": null,
+    "short": "Hand-arranged blooms pressed and framed, personalised with a date or initials.",
+    "desc": "Each frame is arranged by hand from real pressed flowers, then set behind museum-grade glass. A lovely way to hold onto a bouquet, a garden, or a memory. Personalise with initials or a short date along the bottom mat.",
+    "maker": "Willow & Bloom Studio",
+    "personalize": [
+      {
+        "label": "Initials or date",
+        "type": "text",
+        "placeholder": "e.g. E & M · 06.14.24"
+      }
+    ]
+  },
+  {
+    "id": "birth-necklace",
+    "name": "Birth-Flower Resin Necklace",
+    "category": "Jewelry",
+    "price": 44,
+    "stock": 32,
+    "tag": "Custom",
+    "swatch": "linear-gradient(150deg,#e9d6e0,#c98e9a)",
+    "image": null,
+    "short": "Your birth month's bloom, cast in resin on a hand-finished chain.",
+    "desc": "A real dried flower matching the recipient's birth month, cast in clear resin and set on a delicate gold-finish chain. Lightweight, waterproof, and made to be worn every day.",
+    "maker": "Petal & Pine Co.",
+    "personalize": [
+      {
+        "label": "Birth month",
+        "type": "select",
+        "options": [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bouquet-preservation",
+    "name": "Bouquet Preservation",
+    "category": "Keepsakes",
+    "price": 95,
+    "stock": 7,
+    "tag": null,
+    "swatch": "linear-gradient(150deg,#eadfc7,#b7c99a)",
+    "image": null,
+    "short": "Send your wedding or event bouquet — we dry, press, and frame it for keeps.",
+    "desc": "Mail in your bouquet within 5 days of your event and our preservation team will dry, press, and frame it in a shadow box, ready to hang. A keepsake that lasts long after the flowers would have wilted.",
+    "maker": "The Preservation Atelier",
+    "personalize": [
+      {
+        "label": "Note to include with your kit",
+        "type": "textarea",
+        "placeholder": "Anything we should know about your bouquet..."
+      }
+    ]
+  },
+  {
+    "id": "botanical-candle",
+    "name": "Botanical Soy Candle",
+    "category": "Home",
+    "price": 28,
+    "stock": 45,
+    "tag": "New",
+    "swatch": "linear-gradient(150deg,#f3d9c4,#e08a6e)",
+    "image": null,
+    "short": "Hand-poured with dried petals set into the wax, scented to match the season.",
+    "desc": "100% soy wax, hand-poured in small batches with real dried petals suspended near the surface. Choose a scent profile that matches the season or the occasion.",
+    "maker": "Warm Hearth Candle Co.",
+    "personalize": [
+      {
+        "label": "Scent",
+        "type": "select",
+        "options": [
+          "Fig & Wildflower",
+          "Amber & Rosewood",
+          "Citrus Bloom",
+          "Cedar & Sage"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dried-wreath",
+    "name": "Dried Flower Wreath",
+    "category": "Wall Art",
+    "price": 62,
+    "stock": 12,
+    "tag": null,
+    "swatch": "linear-gradient(150deg,#e6d9c0,#c9a877)",
+    "image": null,
+    "short": "A everlasting wreath of dried blooms and grasses, no watering required.",
+    "desc": "Handwoven from dried statice, bunny tail grass, and preserved roses on a natural rattan base. Holds its shape and colour for years with no maintenance.",
+    "maker": "Willow & Bloom Studio",
+    "personalize": []
+  },
+  {
+    "id": "terracotta-vase",
+    "name": "Hand-Thrown Terracotta Vase",
+    "category": "Home",
+    "price": 46,
+    "stock": 9,
+    "tag": null,
+    "swatch": "linear-gradient(150deg,#e3b7a4,#b97a5e)",
+    "image": null,
+    "short": "A wheel-thrown vase in warm terracotta, unique glaze on every piece.",
+    "desc": "Thrown on the wheel and finished with a warm speckled glaze — no two pieces come out exactly alike. Pairs naturally with a dried or fresh arrangement.",
+    "maker": "Clay & Bloom Ceramics",
+    "personalize": []
+  },
+  {
+    "id": "engraved-board",
+    "name": "Engraved Botanical Cutting Board",
+    "category": "Kitchen",
+    "price": 52,
+    "stock": 15,
+    "tag": null,
+    "swatch": "linear-gradient(150deg,#d8b78f,#a97c53)",
+    "image": null,
+    "short": "Solid maple, laser-engraved with a botanical motif and a name.",
+    "desc": "Solid maple end-grain board, engraved with a delicate botanical border and a name or family established date. Finished with food-safe mineral oil.",
+    "maker": "Grove & Grain Woodshop",
+    "personalize": [
+      {
+        "label": "Name or date to engrave",
+        "type": "text",
+        "placeholder": "e.g. The Patel Family · Est. 2019"
+      }
+    ]
+  },
+  {
+    "id": "bookmark-set",
+    "name": "Pressed Flower Bookmark Set",
+    "category": "Stationery",
+    "price": 18,
+    "stock": 60,
+    "tag": null,
+    "swatch": "linear-gradient(150deg,#efe0d4,#d2b68c)",
+    "image": null,
+    "short": "A set of 4 laminated bookmarks, each with a different pressed bloom.",
+    "desc": "Four bookmarks, each featuring a different pressed flower sealed in a matte laminate finish with a satin tassel. A small, easy gift that fits in any card.",
+    "maker": "Paper & Petal",
+    "personalize": []
+  },
+  {
+    "id": "floral-earrings",
+    "name": "Dried Floral Resin Earrings",
+    "category": "Jewelry",
+    "price": 32,
+    "stock": 28,
+    "tag": null,
+    "swatch": "linear-gradient(150deg,#f0d6de,#d98ca0)",
+    "image": null,
+    "short": "Featherlight resin drops with real dried baby's breath suspended inside.",
+    "desc": "Real dried baby's breath suspended in a lightweight resin drop, finished with hypoallergenic gold-plated hooks. Comfortable enough for all-day wear.",
+    "maker": "Petal & Pine Co.",
+    "personalize": []
+  },
+  {
+    "id": "seed-cards",
+    "name": "Personalised Seed Paper Cards",
+    "category": "Stationery",
+    "price": 24,
+    "stock": 3,
+    "tag": null,
+    "swatch": "linear-gradient(150deg,#d9e2c4,#9cb380)",
+    "image": null,
+    "short": "Plantable cards embedded with wildflower seeds — grows after it's read.",
+    "desc": "A set of 6 cards made from plantable seed paper embedded with wildflower seeds. Print your message inside, and once it's read, it can be planted in soil.",
+    "maker": "Paper & Petal",
+    "personalize": [
+      {
+        "label": "Message inside",
+        "type": "textarea",
+        "placeholder": "Write your message..."
+      }
+    ]
+  },
+  {
+    "id": "moss-wall-art",
+    "name": "Preserved Moss Wall Art",
+    "category": "Wall Art",
+    "price": 88,
+    "stock": 6,
+    "tag": null,
+    "swatch": "linear-gradient(150deg,#c7d1ae,#7f9463)",
+    "image": null,
+    "short": "A living-looking wall panel of preserved moss — zero maintenance.",
+    "desc": "Real preserved reindeer moss and lichen arranged on a birch panel. Requires no light, water, or care, and naturally softens sound in the room.",
+    "maker": "Evergreen Studio",
+    "personalize": []
+  },
+  {
+    "id": "custom-bouquet",
+    "name": "Custom Dried Bouquet",
+    "category": "Bouquets",
+    "price": 68,
+    "stock": 21,
+    "tag": "Popular",
+    "swatch": "linear-gradient(150deg,#e3b7a4,#d98ca0)",
+    "image": null,
+    "short": "A made-to-order dried bouquet in your choice of colour palette.",
+    "desc": "Tell us your colour palette and we'll hand-tie a one-of-a-kind dried bouquet to match. Lasts a year or more with no water needed.",
+    "maker": "Willow & Bloom Studio",
+    "personalize": [
+      {
+        "label": "Colour palette",
+        "type": "select",
+        "options": [
+          "Warm & Terracotta",
+          "Soft Blush",
+          "Wild & Neutral",
+          "Bright & Playful"
+        ]
+      }
+    ]
+  }
+]

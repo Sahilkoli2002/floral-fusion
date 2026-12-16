@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Floral Fusion — Handmade, Personalised, AI-Matched Gifts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  .hero{position:relative; overflow:hidden; padding:72px 0 0;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:24px; align-items:center;}
+  .hero-copy h1{font-size:clamp(40px,5.4vw,72px); margin:14px 0 0;}
+  .hero-copy .script{font-size:clamp(28px,3.4vw,40px); display:block; margin:8px 0 20px;}
+  .hero-copy p{max-width:460px; font-size:17px; line-height:1.65; color:#4a3b41; margin-bottom:32px;}
+  .hero-actions{display:flex; gap:18px; flex-wrap:wrap;}
+  .hero-media{position:relative; min-height:420px;}
+  .hero-photo{border-radius:20px; overflow:hidden; box-shadow:0 30px 60px -20px var(--shadow); aspect-ratio:4/5;
+    background:radial-gradient(circle at 30% 20%, #f3d9c4 0%, transparent 55%),
+      radial-gradient(circle at 75% 70%, #e7b8c7 0%, transparent 50%),
+      linear-gradient(160deg,#efe0d4,#d8b7a5 60%,#c98e9a);
+    position:relative;}
+  .hero-blob{position:absolute; z-index:0;}
+  .blob-1{ top:-60px; right:-80px; width:340px; opacity:0.9;}
+  .blob-2{ bottom:-90px; left:-60px; width:260px; opacity:0.85;}
+  .process{display:grid; grid-template-columns:repeat(3,1fr); gap:32px;}
+  .process-step{background:var(--white); border-radius:var(--radius-card); padding:36px 28px; box-shadow:0 18px 40px -24px var(--shadow); position:relative;}
+  .process-num{font-family:'Anton', sans-serif; font-size:46px; color:var(--rose); opacity:0.55; margin-bottom:8px;}
+  .process-step h3{font-family:'DM Sans'; font-weight:700; font-size:19px; margin:6px 0 10px; color:var(--plum);}
+  .process-step p{color:#5c4a51; font-size:15px; line-height:1.6; margin:0;}
+  .matchmaker{background:var(--white); border-radius:24px; padding:52px; box-shadow:0 34px 70px -30px rgba(59,25,40,0.35);
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:48px; position:relative; border:1px solid rgba(91,42,66,0.08);}
+  .matchmaker::before{content:""; position:absolute; inset:14px; border:1.5px dashed var(--rose); border-radius:18px; pointer-events:none;}
+  .matchmaker-left h3{font-size:26px; margin:10px 0 14px;}
+  .matchmaker-left p{color:#5c4a51; font-size:15px; line-height:1.6;}
+  .mm-form{margin-top:24px; display:flex; flex-direction:column; gap:14px;}
+  .mm-row{display:flex; gap:12px; flex-wrap:wrap;}
+  .mm-row select, .mm-form input[type=text]{font-family:'DM Sans'; font-size:14px; padding:12px 16px; border-radius:10px; border:1.5px solid #e4d3d9; background:var(--cream); color:var(--ink); flex:1; min-width:150px;}
+  .mm-output{background:var(--cream); border-radius:16px; padding:22px; min-height:100%;}
+  .mm-output .hint{font-size:13px; color:#8a7a80; font-style:italic;}
+  .mm-result{display:flex; gap:14px; padding:14px 0; border-bottom:1px dashed #e4c9d1; align-items:flex-start;}
+  .mm-result:last-child{border-bottom:none;}
+  .mm-result .dot{width:10px; height:10px; border-radius:50%; margin-top:6px; flex-shrink:0; background:var(--marigold);}
+  .mm-result h5{margin:0 0 4px; font-size:15px; color:var(--plum);}
+  .mm-result p{margin:0; font-size:13px; color:#6b5960; line-height:1.5;}
+  .mm-result .mm-link{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--terracotta); text-decoration:none; margin-top:6px; display:inline-block;}
+  .story{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;}
+  .story blockquote{font-family:'Caveat', cursive; font-size:34px; line-height:1.3; margin:0 0 20px; color:var(--white);}
+  .story cite{font-style:normal; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--rose);}
+  .story-art{aspect-ratio:1/1; position:relative;}
+  @media (max-width:1000px){ .process{grid-template-columns:1fr;} }
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr;} .hero-media{order:-1; min-height:320px;} .matchmaker{grid-template-columns:1fr; padding:32px;} .story{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal in">
+      <span class="eyebrow">Handmade · Personalised · AI-Matched</span>
+      <h1 class="display">Every bouquet has<br>a story to finish</h1>
+      <span class="script">let's find yours</span>
+      <p>Floral Fusion pairs real artisans with a little smart matching: tell us who the gift is for, and we hand-pick from our handmade pieces — pressed-flower frames, resin keepsakes, hand-tied bouquets — so you never have to guess.</p>
+      <div class="hero-actions">
+        <a href="#matchmaker" class="btn btn-filled">Find My Gift →</a>
+        <a href="shop.html" class="btn btn-outline">Browse The Shop</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <svg class="hero-blob blob-1" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path fill="#F0A93A" d="M45.7,-58.7C58.4,-49.8,67.3,-34.6,70.6,-18.3C73.9,-2,71.6,15.3,63.4,29.2C55.2,43.1,41.1,53.6,25.5,60.2C9.9,66.8,-7.2,69.5,-22.6,65.1C-38,60.7,-51.7,49.2,-60.3,34.5C-68.9,19.8,-72.4,1.9,-68.6,-14.1C-64.8,-30.1,-53.7,-44.2,-40,-53.1C-26.3,-62,-13.2,-65.7,1.7,-68C16.6,-70.3,33.1,-67.6,45.7,-58.7Z" transform="translate(100 100)"/></svg>
+      <svg class="hero-blob blob-2" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><path fill="#9CB380" d="M39.6,-51.7C50.9,-42.6,59.4,-29.7,63.1,-15.3C66.8,-0.9,65.7,15,58.8,27.8C51.9,40.6,39.2,50.3,25,56.5C10.8,62.7,-4.9,65.4,-19.8,61.8C-34.7,58.2,-48.8,48.3,-57.6,34.9C-66.4,21.5,-69.9,4.6,-66.4,-10.5C-62.9,-25.6,-52.4,-38.9,-39.7,-48C-27,-57.1,-13.5,-62,0.9,-63.1C15.3,-64.2,28.3,-60.8,39.6,-51.7Z" transform="translate(100 100)"/></svg>
+      <div class="hero-photo"></div>
+    </div>
+  </div>
+  <svg class="divider" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path fill="#ffffff" d="M0,32L80,42.7C160,53,320,75,480,74.7C640,75,800,53,960,42.7C1120,32,1280,32,1360,32L1440,32L1440,90L0,90Z"></path></svg>
+</section>
+
+<section class="band-white" style="padding-top:0;">
+  <div class="wrap section-head reveal">
+    <span class="eyebrow">How It Works</span>
+    <h2 class="display" style="font-size:clamp(28px,3.6vw,42px);">Three steps to the perfect piece</h2>
+    <p>No endless scrolling. Just tell us the occasion, and let our matchmaker do the browsing.</p>
+  </div>
+  <div class="wrap process reveal">
+    <div class="process-step"><div class="process-num">01</div><h3>Tell us who it's for</h3><p>A few quick details — the occasion, their style, your budget — and our matchmaker gets to work.</p></div>
+    <div class="process-step"><div class="process-num">02</div><h3>We hand-pick the shortlist</h3><p>The matchmaker narrows our handmade pieces down to three, each with a reason attached.</p></div>
+    <div class="process-step"><div class="process-num">03</div><h3>Delivered, with a note</h3><p>Your chosen piece is made, personalised if you like, and shipped with a handwritten card.</p></div>
+  </div>
+</section>
+
+<section id="shop-preview" class="band-blush">
+  <div class="wrap section-head reveal">
+    <span class="eyebrow">The Shop</span>
+    <h2 class="display" style="font-size:clamp(28px,3.6vw,42px);">Handmade favourites</h2>
+    <p>Every piece below is made to order by an independent maker in our network.</p>
+  </div>
+  <div class="wrap product-grid" id="home-product-grid"><p class="loading">Loading pieces…</p></div>
+  <div class="wrap" style="text-align:center; margin-top:44px;"><a href="shop.html" class="btn btn-outline">View Full Shop →</a></div>
+</section>
+
+<section id="matchmaker" class="band-white">
+  <div class="wrap section-head reveal">
+    <span class="eyebrow">The Gift Matchmaker</span>
+    <h2 class="display" style="font-size:clamp(28px,3.6vw,42px);">Not sure what to send?</h2>
+    <p>Tell us the occasion and the vibe — we'll shortlist handmade pieces that are actually in stock.</p>
+  </div>
+  <div class="wrap">
+    <div class="matchmaker reveal">
+      <div class="matchmaker-left">
+        <span class="eyebrow">Gift Matchmaker</span>
+        <h3 class="display" style="font-size:26px;">Who's it for?</h3>
+        <p>Pick an occasion and a vibe — we'll surface three handmade pieces with the reasoning behind each pick.</p>
+        <div class="mm-form">
+          <div class="mm-row">
+            <select id="occasion" aria-label="Occasion"><option>Anniversary</option><option>Birthday</option><option>New Home</option><option>Just Because</option><option>Sympathy</option></select>
+            <select id="vibe" aria-label="Vibe"><option>Romantic</option><option>Minimal &amp; Modern</option><option>Rustic &amp; Warm</option><option>Bright &amp; Playful</option></select>
+          </div>
+          <div class="mm-row">
+            <input type="text" id="recipient" placeholder="Recipient's name (optional)" maxlength="60">
+            <select id="budget" aria-label="Budget"><option value="">Any budget</option><option value="30">Up to $30</option><option value="60">Up to $60</option><option value="100">Up to $100</option></select>
+          </div>
+          <button type="button" class="btn btn-filled" id="mm-btn" style="justify-content:center;">Find Their Gift →</button>
+        </div>
+      </div>
+      <div class="mm-output" id="mm-output"><p class="hint">Your matches will appear here — pick an occasion and vibe to begin.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="story" class="band-plum">
+  <div class="wrap story reveal">
+    <div class="story-art">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;">
+        <path fill="none" stroke="#D98CA0" stroke-width="1.4" opacity="0.8" d="M150 260 C 100 220, 80 160, 110 110 C 130 75, 170 75, 190 110 C 210 145, 190 190, 150 220" />
+        <circle cx="150" cy="90" r="22" fill="none" stroke="#F0A93A" stroke-width="1.4"/>
+        <path fill="none" stroke="#9CB380" stroke-width="1.4" d="M60 200 Q 90 170 60 130 Q 40 105 65 90"/>
+        <path fill="none" stroke="#D98CA0" stroke-width="1.2" d="M240 180 Q 210 150 240 110 Q 260 85 235 70"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">Our Story</span>
+      <blockquote>"We started Floral Fusion because a gift shouldn't feel like a guess — it should feel like it was made for exactly one person."</blockquote>
+      <cite>— The Floral Fusion Team</cite>
+      <p style="color:#e6d3da; margin-top:20px; line-height:1.7; font-size:15px; max-width:420px;">Independent makers craft every piece in our shop by hand. Our matchmaker just helps you find the right one, faster — the making stays entirely human.</p>
+    </div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); }), { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // Featured products (live from the server)
+  (async function () {
+    const grid = document.getElementById("home-product-grid");
+    try {
+      const products = await api("/products");
+      grid.innerHTML = products.slice(0, 4).map(productCardHtml).join("") || '<p class="loading">New pieces coming soon.</p>';
+    } catch (e) {
+      grid.innerHTML = '<p class="loading">We couldn\'t load the shop just now. Please refresh in a moment.</p>';
+    }
+  })();
+
+  // Gift matchmaker (calls the server — AI if a key is set, smart rules otherwise)
+  document.getElementById("mm-btn").addEventListener("click", async function () {
+    const out = document.getElementById("mm-output");
+    const btn = this;
+    btn.disabled = true;
+    out.innerHTML = '<p class="hint">Finding the perfect pieces…</p>';
+    try {
+      const data = await api("/matchmaker", { method: "POST", body: {
+        occasion: document.getElementById("occasion").value,
+        vibe: document.getElementById("vibe").value,
+        recipient: document.getElementById("recipient").value,
+        budget: document.getElementById("budget").value,
+      } });
+      const who = data.recipient ? esc(data.recipient) : "them";
+      let html = `<span class="eyebrow" style="color:#c98e9a;">Matched for ${esc(data.occasion)} · ${esc(data.vibe)}${data.source === "ai" ? " · AI" : ""}</span>
+        <h5 style="margin:10px 0 14px; color:var(--plum); font-size:16px;">Top picks for ${who}</h5>`;
+      if (!data.picks.length) html += '<p class="hint">Nothing matched that budget right now — try a higher budget or browse the shop.</p>';
+      data.picks.forEach((x) => {
+        html += `<div class="mm-result"><div class="dot"></div><div>
+          <h5>${esc(x.product.name)} — ${priceLabel(x.product.price)}</h5>
+          <p>${esc(x.reason)}</p>
+          <a class="mm-link" href="product.html?id=${encodeURIComponent(x.product.id)}">View piece →</a></div></div>`;
+      });
+      out.innerHTML = html;
+    } catch (e) {
+      out.innerHTML = `<p class="hint">${esc(e.message)}</p>`;
+    } finally { btn.disabled = false; }
+  });
+</script>
+</body>
+</html>

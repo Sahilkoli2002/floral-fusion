@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — Floral Fusion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<div class="page-banner" style="text-align:left; padding-bottom:0; border-bottom:none;"><div class="wrap">
+  <div class="breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span id="crumb-name">Product</span></div>
+</div></div>
+
+<section id="product-root">
+  <div class="wrap product-detail" id="detail-wrap"><p class="loading">Loading…</p></div>
+</section>
+
+<section class="band-blush" id="related-section" style="display:none;">
+  <div class="wrap section-head"><span class="eyebrow">You Might Also Like</span>
+    <h2 class="display" style="font-size:clamp(26px,3.4vw,38px);">More handmade pieces</h2></div>
+  <div class="wrap product-grid" id="related-grid"></div>
+</section>
+<div id="site-footer"></div>
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  const id = new URLSearchParams(location.search).get("id");
+  let qty = 1;
+
+  async function init() {
+    const wrap = document.getElementById("detail-wrap");
+    let product;
+    try { product = await api("/products/" + encodeURIComponent(id || "")); }
+    catch (e) {
+      wrap.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><p style="font-size:16px;margin-bottom:20px;">Sorry, we couldn't find that piece.</p><a href="shop.html" class="btn btn-filled">Back to the shop</a></div>`;
+      return;
+    }
+    document.title = product.name + " — Floral Fusion";
+    document.getElementById("crumb-name").textContent = product.name;
+    const soldOut = product.stock === 0;
+    const fields = (product.personalize || []).map((f, i) => {
+      let input;
+      if (f.type === "textarea") input = `<textarea data-field="${i}" placeholder="${esc(f.placeholder)}" maxlength="300"></textarea>`;
+      else if (f.type === "select") input = `<select data-field="${i}">${(f.options || []).map((o) => `<option>${esc(o)}</option>`).join("")}</select>`;
+      else input = `<input type="text" data-field="${i}" placeholder="${esc(f.placeholder)}" maxlength="300">`;
+      return `<div class="option-block"><label>${esc(f.label)}</label>${input}</div>`;
+    }).join("");
+
+    wrap.innerHTML = `
+      <div><div class="detail-gallery-main" style="${photoStyle(product)}"></div></div>
+      <div class="detail-info">
+        <span class="eyebrow">${esc(product.category)}</span>
+        <h6 class="display" style="font-size:clamp(26px,3.2vw,38px);">${esc(product.name)}</h6>
+        <div class="price">${priceLabel(product.price)}</div>
+        ${fields ? '<span class="personalize-flag">✎ Personalisable</span>' : ""}
+        <p class="desc">${esc(product.desc)}</p>
+        <form id="detail-form">
+          ${fields}
+          <div class="option-block"><label>Quantity</label>
+            <div class="qty-row">
+              <div class="qty-control"><button type="button" id="qty-minus">−</button><span id="qty-display">1</span><button type="button" id="qty-plus">+</button></div>
+              <span style="font-size:13px;color:#8a7a80;">Handmade by ${esc(product.maker)}${product.stock > 0 && product.stock <= 5 ? ` · <strong style="color:var(--terracotta)">Only ${product.stock} left</strong>` : ""}</span>
+            </div></div>
+          <button class="btn btn-filled" id="add-btn" style="width:100%;margin-bottom:12px;" ${soldOut ? "disabled" : ""}>${soldOut ? "Sold out" : "Add to Cart →"}</button>
+          <a href="cart.html" class="btn btn-outline" style="width:100%;display:none;" id="view-cart">View Cart</a>
+        </form>
+      </div>`;
+
+    document.getElementById("qty-minus").onclick = () => { qty = Math.max(1, qty - 1); document.getElementById("qty-display").textContent = qty; };
+    document.getElementById("qty-plus").onclick = () => { qty = Math.min(Math.max(product.stock, 1), qty + 1); document.getElementById("qty-display").textContent = qty; };
+    document.getElementById("detail-form").addEventListener("submit", (e) => e.preventDefault());
+    document.getElementById("add-btn").addEventListener("click", function (e) {
+      e.preventDefault();
+      if (soldOut) return;
+      const pers = {};
+      wrap.querySelectorAll("[data-field]").forEach((el) => { pers[product.personalize[el.dataset.field].label] = el.value; });
+      addToCart(product, qty, pers);
+      this.textContent = "Added ✓";
+      document.getElementById("view-cart").style.display = "flex";
+      setTimeout(() => { this.textContent = "Add to Cart →"; }, 1800);
+    });
+
+    try {
+      const all = await api("/products");
+      let rel = all.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 4);
+      if (!rel.length) rel = all.filter((p) => p.id !== product.id).slice(0, 4);
+      if (rel.length) {
+        document.getElementById("related-grid").innerHTML = rel.map(productCardHtml).join("");
+        document.getElementById("related-section").style.display = "block";
+      }
+    } catch (e) { /* related products are optional */ }
+  }
+  init();
+</script>
+</body>
+</html>

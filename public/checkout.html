@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Floral Fusion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<div class="page-banner"><div class="wrap">
+  <div class="breadcrumb"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / Checkout</div>
+  <span class="eyebrow">Almost There</span>
+  <h1 class="display" style="font-size:clamp(30px,4.4vw,50px); margin-top:10px;">Checkout</h1>
+</div></div>
+
+<section class="band-cream">
+  <div class="wrap"><div id="co-notes"></div></div>
+  <div class="wrap checkout-layout" id="checkout-layout">
+    <form class="checkout-form" id="checkout-form">
+      <div class="error-box" id="co-error"></div>
+      <fieldset>
+        <legend>Your Details</legend>
+        <div class="form-row">
+          <div style="flex:1;"><label for="c-name">Full Name</label><input id="c-name" type="text" maxlength="100" required></div>
+        </div>
+        <div class="form-row">
+          <div style="flex:1;"><label for="c-email">Email</label><input id="c-email" type="email" maxlength="120" required></div>
+          <div style="flex:1;"><label for="c-phone">Phone (optional)</label><input id="c-phone" type="tel" maxlength="40"></div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Shipping Address</legend>
+        <div class="form-row"><div style="flex:1;"><label for="c-address">Street Address</label><input id="c-address" type="text" maxlength="200" required></div></div>
+        <div class="form-row">
+          <div style="flex:1;"><label for="c-city">City</label><input id="c-city" type="text" maxlength="80" required></div>
+          <div style="width:140px;"><label for="c-zip">Postcode / ZIP</label><input id="c-zip" type="text" maxlength="20" required></div>
+        </div>
+        <div class="form-row"><div style="flex:1;"><label for="c-notes">Gift note or delivery notes (optional)</label><input id="c-notes" type="text" maxlength="500"></div></div>
+      </fieldset>
+      <fieldset>
+        <legend>Payment</legend>
+        <p style="font-size:14px; color:#5c4a51; line-height:1.6; margin:0;">Payment isn't taken online yet. Once you place your order, your pieces are reserved and the shop will contact you using the details above to arrange payment.</p>
+      </fieldset>
+      <button class="btn btn-filled" type="submit" id="place-btn" style="width:100%;">Place Order →</button>
+    </form>
+
+    <div class="cart-summary">
+      <h5 style="font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--plum); margin:0 0 18px;">Order Summary</h5>
+      <div id="order-lines"></div>
+      <div class="summary-row" style="margin-top:16px;"><span>Subtotal</span><span id="co-subtotal"></span></div>
+      <div class="summary-row"><span>Shipping</span><span id="co-shipping"></span></div>
+      <div class="summary-row total"><span>Total</span><span id="co-total"></span></div>
+    </div>
+  </div>
+
+  <div class="wrap confirmation" id="confirmation" style="display:none;">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>
+    <span class="eyebrow">Order Placed</span>
+    <h2 class="display" style="font-size:clamp(28px,3.6vw,40px); margin:10px 0 14px;">Thank you — your pieces are reserved</h2>
+    <p style="color:#5c4a51; max-width:460px; margin:0 auto 28px; line-height:1.6;">Your order number is <strong id="order-number"></strong> (total <strong id="order-total"></strong>). Keep it handy — the shop will be in touch using the contact details you gave to arrange payment and delivery.</p>
+    <a href="shop.html" class="btn btn-filled">Continue Shopping</a>
+  </div>
+</section>
+<div id="site-footer"></div>
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  function renderSummary() {
+    const cart = getCart();
+    document.getElementById("order-lines").innerHTML = cart.map((i) =>
+      `<div class="order-line"><span>${esc(i.name)} × ${i.qty}</span><span>${money(i.price * i.qty)}</span></div>`).join("");
+    const sub = cartSubtotal(), ship = shippingFor(sub);
+    document.getElementById("co-subtotal").textContent = money(sub);
+    document.getElementById("co-shipping").textContent = ship === 0 ? "Free" : money(ship);
+    document.getElementById("co-total").textContent = money(sub + ship);
+    return cart.length;
+  }
+  if (!getCart().length) location.href = "cart.html";
+  renderSummary();
+  syncCartWithShop().then((notes) => {
+    document.getElementById("co-notes").innerHTML = notes.map((n) => `<div class="notice">${esc(n)}</div>`).join("");
+    if (!renderSummary()) location.href = "cart.html";
+  });
+
+  document.getElementById("checkout-form").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    const err = document.getElementById("co-error"), btn = document.getElementById("place-btn");
+    err.style.display = "none"; btn.disabled = true; btn.textContent = "Placing order…";
+    const v = (id) => document.getElementById(id).value;
+    try {
+      const res = await api("/orders", { method: "POST", body: {
+        customer: { name: v("c-name"), email: v("c-email"), phone: v("c-phone"), address: v("c-address"), city: v("c-city"), zip: v("c-zip"), notes: v("c-notes") },
+        items: getCart().map((i) => ({ id: i.id, qty: i.qty, personalization: i.personalization })),
+      } });
+      clearCart();
+      document.getElementById("order-number").textContent = res.id;
+      document.getElementById("order-total").textContent = money(res.total);
+      document.getElementById("checkout-layout").style.display = "none";
+      document.getElementById("confirmation").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (ex) {
+      err.textContent = ex.message; err.style.display = "block";
+      btn.disabled = false; btn.textContent = "Place Order →";
+      if (ex.status === 409) { const notes = await syncCartWithShop(); document.getElementById("co-notes").innerHTML = notes.map((n) => `<div class="notice">${esc(n)}</div>`).join(""); renderSummary(); }
+    }
+  });
+</script>
+</body>
+</html>

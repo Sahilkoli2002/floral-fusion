@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Store Admin — Floral Fusion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  body{background:#F4EFE9;}
+  .admin-header{
+    background:var(--plum-dark); color:#f0e3e8;
+    padding:18px 32px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .admin-header .logo{color:var(--white);}
+  .admin-header .logo span{color:var(--marigold);}
+  .admin-header-actions{display:flex; align-items:center; gap:16px; font-size:13px;}
+  .admin-header-actions a{color:#e6d3da; text-decoration:none;}
+  .admin-header-actions a:hover{color:var(--white);}
+  .admin-badge{
+    background:rgba(240,169,58,0.16); color:var(--marigold);
+    font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+    padding:5px 12px; border-radius:20px;
+  }
+
+  .admin-wrap{max-width:1180px; margin:0 auto; padding:40px 32px 80px;}
+  .admin-title-row{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; flex-wrap:wrap; gap:16px;}
+  .admin-title-row h1{font-size:clamp(26px,3.2vw,36px); margin:6px 0 0;}
+
+  .stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-bottom:32px;}
+  .stat-card{background:var(--white); border-radius:14px; padding:20px 22px; box-shadow:0 14px 32px -26px var(--shadow);}
+  .stat-card .stat-label{font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#8a7a80;}
+  .stat-card .stat-value{font-family:'Anton'; font-size:30px; color:var(--plum); margin-top:6px;}
+  .stat-card.warn .stat-value{color:var(--terracotta);}
+
+  .admin-toolbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:14px; flex-wrap:wrap;}
+  .admin-search{
+    font-family:'DM Sans'; font-size:14px; padding:11px 16px; border-radius:24px;
+    border:1.5px solid #e4d3d9; background:var(--white); min-width:220px;
+  }
+  .toolbar-right{display:flex; gap:10px; align-items:center;}
+  .link-btn{background:none; border:none; color:#8a7a80; font-size:12px; text-decoration:underline; cursor:pointer; font-family:'DM Sans';}
+
+  .admin-table-wrap{background:var(--white); border-radius:16px; overflow:hidden; box-shadow:0 20px 44px -30px var(--shadow);}
+  table.admin-table{width:100%; border-collapse:collapse;}
+  .admin-table th{
+    text-align:left; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#8a7a80;
+    padding:16px 20px; border-bottom:1px solid rgba(34,27,31,0.08); background:#FBF7F3;
+  }
+  .admin-table td{padding:14px 20px; border-bottom:1px solid rgba(34,27,31,0.06); font-size:14px; vertical-align:middle;}
+  .admin-table tr:last-child td{border-bottom:none;}
+  .row-product{display:flex; align-items:center; gap:14px;}
+  .row-swatch{width:46px; height:46px; border-radius:9px; flex-shrink:0;}
+  .row-name{font-weight:700; color:var(--plum);}
+  .row-id{font-size:11px; color:#a08b93;}
+  .stock-input{
+    width:70px; font-family:'DM Sans'; font-size:13px; padding:7px 10px; border-radius:8px; border:1.5px solid #e4d3d9;
+  }
+  .stock-input.low{border-color:var(--terracotta); background:rgba(224,138,110,0.08);}
+  .stock-flag{font-size:11px; color:var(--terracotta); font-weight:700; margin-left:6px;}
+  .row-actions{display:flex; gap:10px;}
+  .icon-btn{
+    background:none; border:1.5px solid #e4d3d9; border-radius:8px; padding:7px 10px; cursor:pointer;
+    font-size:12px; font-weight:700; color:var(--plum); font-family:'DM Sans';
+  }
+  .icon-btn:hover{background:var(--cream);}
+  .icon-btn.danger{color:var(--terracotta); border-color:#ecc9bb;}
+  .icon-btn.danger:hover{background:rgba(224,138,110,0.08);}
+  .tag-pill{
+    display:inline-block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;
+    padding:4px 10px; border-radius:14px; background:rgba(156,179,128,0.16); color:var(--sage);
+  }
+  .empty-row td{text-align:center; color:#8a7a80; padding:60px 20px;}
+
+  /* Modal */
+  .modal-overlay{
+    position:fixed; inset:0; background:rgba(34,27,31,0.5); display:none;
+    align-items:flex-start; justify-content:center; padding:40px 20px; overflow-y:auto; z-index:100;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--white); border-radius:18px; max-width:640px; width:100%; padding:36px;
+    box-shadow:0 40px 80px -20px rgba(34,27,31,0.4);
+  }
+  .modal h3{font-size:22px; margin:0 0 22px; color:var(--plum);}
+  .modal .form-row{display:flex; gap:14px; margin-bottom:14px;}
+  .modal label{display:block; font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--plum); margin-bottom:6px;}
+  .modal input, .modal select, .modal textarea{
+    width:100%; font-family:'DM Sans'; font-size:14px; padding:11px 14px; border-radius:9px;
+    border:1.5px solid #e4d3d9; background:var(--cream); color:var(--ink);
+  }
+  .modal textarea{min-height:70px; resize:vertical;}
+  .swatch-options{display:flex; gap:8px; flex-wrap:wrap;}
+  .swatch-choice{
+    width:34px; height:34px; border-radius:8px; cursor:pointer; border:2px solid transparent;
+  }
+  .swatch-choice.selected{border-color:var(--plum);}
+  .modal-actions{display:flex; gap:12px; justify-content:flex-end; margin-top:24px;}
+
+  /* Login gate */
+  .gate{
+    min-height:100vh; display:flex; align-items:center; justify-content:center; flex-direction:column;
+    padding:20px; text-align:center;
+  }
+  .gate-card{background:var(--white); border-radius:18px; padding:44px; max-width:380px; width:100%; box-shadow:0 30px 60px -24px var(--shadow);}
+  .gate-card input{width:100%; margin:18px 0; text-align:center; letter-spacing:0.2em; font-size:16px; padding:14px;}
+  .gate-hint{font-size:12px; color:#a08b93; margin-top:14px;}
+  .gate-error{color:var(--terracotta); font-size:13px; margin-top:10px; display:none;}
+
+  @media (max-width:860px){
+    .stat-row{grid-template-columns:repeat(2,1fr);}
+    .admin-table th:nth-child(3), .admin-table td:nth-child(3){display:none;}
+  }
+</style>
+<style>
+  .tabs{display:flex; gap:6px; margin-bottom:24px;}
+  .tab{background:none; border:none; font-family:'DM Sans'; font-weight:700; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; padding:10px 20px; border-radius:24px; cursor:pointer; color:#8a7a80;}
+  .tab.active{background:var(--plum); color:var(--white);}
+  .admin-msg{background:#FCEBE6; color:#9a3b22; border-radius:10px; padding:10px 14px; font-size:13px; margin-bottom:14px; display:none;}
+  .admin-msg.ok{background:#EAF3E1; color:#4b6b2f;}
+  .status-select{font-family:'DM Sans'; font-size:12px; font-weight:700; padding:6px 10px; border-radius:8px; border:1.5px solid #e4d3d9; background:var(--cream);}
+  .order-detail td{background:#FBF7F3; font-size:13px; color:#5c4a51; line-height:1.7;}
+  .img-preview{width:84px; height:84px; border-radius:10px; background:#eee center/cover no-repeat; border:1.5px dashed #e4d3d9; flex-shrink:0;}
+  .row-swatch{background-size:cover; background-position:center;}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <span class="eyebrow">Floral Fusion</span>
+    <h1 class="display" style="font-size:26px; margin:8px 0 0;">Store Admin</h1>
+    <p style="color:#5c4a51; font-size:14px; margin-top:14px;">Enter the admin password to manage products, stock and orders.</p>
+    <input type="password" id="gate-input" placeholder="Password" autocomplete="current-password">
+    <button class="btn btn-filled" id="gate-submit" style="width:100%;">Enter Admin →</button>
+    <p class="gate-error" id="gate-error">That password isn't right — try again.</p>
+    <p class="gate-hint">The password is set in your <code>.env</code> file (<code>ADMIN_PASSWORD</code>).</p>
+    <a href="index.html" style="display:inline-block; margin-top:18px; font-size:12px; color:#8a7a80;">← Back to storefront</a>
+  </div>
+</div>
+
+<div id="admin-app" style="display:none;">
+  <header class="admin-header">
+    <a href="index.html" class="logo">Floral <span>Fusion</span></a>
+    <div class="admin-header-actions">
+      <span class="admin-badge">Admin</span>
+      <a href="index.html" target="_blank" rel="noopener">View Storefront</a>
+      <a href="#" id="logout-link">Log Out</a>
+    </div>
+  </header>
+
+  <div class="admin-wrap">
+    <div class="tabs">
+      <button class="tab active" data-tab="products">Products &amp; Inventory</button>
+      <button class="tab" data-tab="orders">Orders <span id="orders-new"></span></button>
+    </div>
+    <div class="admin-msg" id="admin-msg"></div>
+
+    <!-- PRODUCTS TAB -->
+    <div id="tab-products">
+      <div class="admin-title-row">
+        <div><span class="eyebrow">Product Management</span><h1 class="display">Products &amp; Inventory</h1></div>
+        <button class="btn btn-filled" id="open-add-modal">+ Add Product</button>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="stat-label">Total Products</div><div class="stat-value" id="stat-total">0</div></div>
+        <div class="stat-card"><div class="stat-label">Units In Stock</div><div class="stat-value" id="stat-units">0</div></div>
+        <div class="stat-card warn"><div class="stat-label">Low Stock (&lt; 10)</div><div class="stat-value" id="stat-low">0</div></div>
+        <div class="stat-card"><div class="stat-label">Stock Value</div><div class="stat-value" id="stat-value">$0</div></div>
+      </div>
+      <div class="admin-toolbar">
+        <input type="text" class="admin-search" id="admin-search" placeholder="Search products...">
+        <div class="toolbar-right"><button class="link-btn" id="reset-defaults">Reset to sample products</button></div>
+      </div>
+      <div class="admin-table-wrap" style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Personalisable</th><th></th></tr></thead>
+          <tbody id="admin-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ORDERS TAB -->
+    <div id="tab-orders" style="display:none;">
+      <div class="admin-title-row"><div><span class="eyebrow">Customer Orders</span><h1 class="display">Orders</h1></div></div>
+      <div class="admin-table-wrap" style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+          <tbody id="orders-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <h3 id="modal-title">Add Product</h3>
+    <div class="admin-msg" id="modal-msg"></div>
+    <form id="product-form">
+      <input type="hidden" id="f-id">
+      <div class="form-row"><div style="flex:1;"><label>Product Name</label><input type="text" id="f-name" required maxlength="100" placeholder="e.g. Dried Lavender Bundle"></div></div>
+      <div class="form-row">
+        <div style="flex:1;"><label>Category</label>
+          <input type="text" id="f-category" list="cat-list" required maxlength="40" placeholder="e.g. Home">
+          <datalist id="cat-list"></datalist></div>
+        <div style="width:130px;"><label>Price (USD)</label><input type="number" id="f-price" min="0" step="0.01" required placeholder="42"></div>
+        <div style="width:130px;"><label>Stock</label><input type="number" id="f-stock" min="0" step="1" required placeholder="20"></div>
+      </div>
+      <div class="form-row">
+        <div style="flex:1;"><label>Maker / Studio</label><input type="text" id="f-maker" maxlength="80" placeholder="e.g. Willow &amp; Bloom Studio"></div>
+        <div style="width:180px;"><label>Badge (optional)</label>
+          <select id="f-tag"><option value="">None</option><option>New</option><option>Best Seller</option><option>Popular</option><option>Custom</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="img-preview" id="img-preview"></div>
+        <div style="flex:1;">
+          <label>Product Photo (PNG, JPG or WebP, up to 4 MB)</label>
+          <input type="file" id="f-image" accept="image/png,image/jpeg,image/webp">
+          <label style="margin-top:8px;font-weight:500;text-transform:none;letter-spacing:0;"><input type="checkbox" id="f-remove-image" style="width:auto;display:inline-block;margin-right:6px;">Remove current photo</label>
+        </div>
+      </div>
+      <div class="form-row"><div style="flex:1;"><label>Placeholder Colour (used when there's no photo)</label>
+        <div class="swatch-options" id="swatch-options"></div><input type="hidden" id="f-swatch"></div></div>
+      <div class="form-row"><div style="flex:1;"><label>Short Description (shown on cards)</label><input type="text" id="f-short" maxlength="160"></div></div>
+      <div class="form-row"><div style="flex:1;"><label>Full Description</label><textarea id="f-desc" maxlength="2000"></textarea></div></div>
+      <div class="form-row"><div style="flex:1;">
+        <label><input type="checkbox" id="f-personalizable" style="width:auto;display:inline-block;margin-right:8px;">This product can be personalised</label></div></div>
+      <div id="personalize-box" style="display:none;">
+        <div class="form-row">
+          <div style="flex:1;"><label>Field Label</label><input type="text" id="f-p-label" maxlength="60" placeholder="e.g. Initials or date"></div>
+          <div style="width:160px;"><label>Field Type</label>
+            <select id="f-p-type"><option value="text">Short text</option><option value="textarea">Long text</option><option value="select">Drop-down</option></select></div>
+        </div>
+        <div class="form-row" id="p-options-row" style="display:none;"><div style="flex:1;"><label>Drop-down Options (separate with commas)</label><input type="text" id="f-p-options" placeholder="Red, Blue, Green"></div></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="modal-cancel">Cancel</button>
+        <button type="submit" class="btn btn-filled" id="modal-save">Save Product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+  const SWATCHES = ["linear-gradient(150deg,#f6e3d3,#e3b7a4)","linear-gradient(150deg,#e9d6e0,#c98e9a)","linear-gradient(150deg,#eadfc7,#b7c99a)","linear-gradient(150deg,#f3d9c4,#e08a6e)","linear-gradient(150deg,#e6d9c0,#c9a877)","linear-gradient(150deg,#e3b7a4,#b97a5e)","linear-gradient(150deg,#d8b78f,#a97c53)","linear-gradient(150deg,#efe0d4,#d2b68c)","linear-gradient(150deg,#f0d6de,#d98ca0)","linear-gradient(150deg,#d9e2c4,#9cb380)","linear-gradient(150deg,#c7d1ae,#7f9463)","linear-gradient(150deg,#e3b7a4,#d98ca0)"];
+  let PRODUCTS = [], ORDERS = [], searchTerm = "", pendingImage = null;
+  const $ = (id) => document.getElementById(id);
+
+  function flash(msg, ok) {
+    const el = $("admin-msg"); el.textContent = msg; el.className = "admin-msg" + (ok ? " ok" : ""); el.style.display = "block";
+    clearTimeout(flash.t); flash.t = setTimeout(() => (el.style.display = "none"), 4000);
+  }
+  // If the session expired, send the person back to the login screen.
+  function handleErr(e) { if (e.status === 401) { showGate(); } else { flash(e.message); } }
+
+  // ---------- login ----------
+  function showGate() { $("gate").style.display = "flex"; $("admin-app").style.display = "none"; }
+  async function showApp() { $("gate").style.display = "none"; $("admin-app").style.display = "block"; await loadAll(); }
+  async function tryLogin() {
+    try { await api("/admin/login", { method: "POST", body: { password: $("gate-input").value } }); $("gate-input").value = ""; $("gate-error").style.display = "none"; showApp(); }
+    catch (e) { $("gate-error").textContent = e.message; $("gate-error").style.display = "block"; }
+  }
+  $("gate-submit").onclick = tryLogin;
+  $("gate-input").addEventListener("keydown", (e) => { if (e.key === "Enter") tryLogin(); });
+  $("logout-link").onclick = async (e) => { e.preventDefault(); await api("/admin/logout", { method: "POST" }).catch(() => {}); showGate(); };
+  api("/admin/me").then((r) => (r.admin ? showApp() : showGate())).catch(showGate);
+
+  // ---------- tabs ----------
+  document.querySelectorAll(".tab").forEach((t) => t.onclick = () => {
+    document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
+    $("tab-products").style.display = t.dataset.tab === "products" ? "block" : "none";
+    $("tab-orders").style.display = t.dataset.tab === "orders" ? "block" : "none";
+  });
+
+  async function loadAll() {
+    try { [PRODUCTS, ORDERS] = await Promise.all([api("/products"), api("/admin/orders")]); renderProducts(); renderOrders(); }
+    catch (e) { handleErr(e); }
+  }
+
+  // ---------- products ----------
+  function renderProducts() {
+    $("stat-total").textContent = PRODUCTS.length;
+    $("stat-units").textContent = PRODUCTS.reduce((s, p) => s + p.stock, 0);
+    $("stat-low").textContent = PRODUCTS.filter((p) => p.stock < 10).length;
+    $("stat-value").textContent = "$" + PRODUCTS.reduce((s, p) => s + p.price * p.stock, 0).toLocaleString(undefined, { maximumFractionDigits: 0 });
+    $("cat-list").innerHTML = [...new Set(PRODUCTS.map((p) => p.category))].map((c) => `<option value="${esc(c)}">`).join("");
+    const q = searchTerm.toLowerCase();
+    const list = PRODUCTS.filter((p) => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q));
+    const body = $("admin-table-body");
+    if (!list.length) { body.innerHTML = '<tr class="empty-row"><td colspan="6">No products match.</td></tr>'; return; }
+    body.innerHTML = list.map((p) => {
+      const low = p.stock < 10;
+      return `<tr>
+        <td><div class="row-product"><div class="row-swatch" style="${photoStyle(p)}"></div>
+          <div><div class="row-name">${esc(p.name)}</div><div class="row-id">${esc(p.id)}${p.tag ? " · " + esc(p.tag) : ""}</div></div></div></td>
+        <td>${esc(p.category)}</td><td>${priceLabel(p.price)}</td>
+        <td><input type="number" class="stock-input ${low ? "low" : ""}" min="0" value="${p.stock}" data-stock="${esc(p.id)}">${low ? '<span class="stock-flag">' + (p.stock === 0 ? "Sold out" : "Low") + "</span>" : ""}</td>
+        <td>${p.personalize && p.personalize.length ? '<span class="tag-pill">Yes</span>' : "—"}</td>
+        <td><div class="row-actions"><button class="icon-btn" data-edit="${esc(p.id)}">Edit</button><button class="icon-btn danger" data-del="${esc(p.id)}">Delete</button></div></td></tr>`;
+    }).join("");
+    body.querySelectorAll("[data-stock]").forEach((inp) => inp.onchange = async () => {
+      try { await api(`/admin/products/${encodeURIComponent(inp.dataset.stock)}/stock`, { method: "PATCH", body: { stock: inp.value } }); await refreshProducts(); flash("Stock updated.", true); }
+      catch (e) { handleErr(e); refreshProducts(); }
+    });
+    body.querySelectorAll("[data-edit]").forEach((b) => b.onclick = () => openModal(PRODUCTS.find((p) => p.id === b.dataset.edit)));
+    body.querySelectorAll("[data-del]").forEach((b) => b.onclick = async () => {
+      const p = PRODUCTS.find((x) => x.id === b.dataset.del);
+      if (!confirm(`Delete "${p.name}"? This can't be undone.`)) return;
+      try { await api(`/admin/products/${encodeURIComponent(p.id)}`, { method: "DELETE" }); await refreshProducts(); flash("Product deleted.", true); } catch (e) { handleErr(e); }
+    });
+  }
+  async function refreshProducts() { PRODUCTS = await api("/products"); renderProducts(); }
+  $("admin-search").oninput = function () { searchTerm = this.value; renderProducts(); };
+  $("reset-defaults").onclick = async () => {
+    if (!confirm("Replace ALL products with the original sample products? Your own products and photos will be removed. Orders are kept.")) return;
+    try { await api("/admin/reset-products", { method: "POST" }); await refreshProducts(); flash("Sample products restored.", true); } catch (e) { handleErr(e); }
+  };
+
+  // ---------- add / edit modal ----------
+  SWATCHES.forEach((sw) => {
+    const el = document.createElement("div"); el.className = "swatch-choice"; el.style.background = sw;
+    el.onclick = () => { document.querySelectorAll(".swatch-choice").forEach((s) => s.classList.remove("selected")); el.classList.add("selected"); $("f-swatch").value = sw; };
+    $("swatch-options").appendChild(el);
+  });
+  $("f-personalizable").onchange = function () { $("personalize-box").style.display = this.checked ? "block" : "none"; };
+  $("f-p-type").onchange = function () { $("p-options-row").style.display = this.value === "select" ? "flex" : "none"; };
+  $("f-image").onchange = function () {
+    const f = this.files[0]; pendingImage = null;
+    if (!f) return;
+    if (f.size > 4 * 1024 * 1024) { alert("That image is over 4 MB. Please choose a smaller one."); this.value = ""; return; }
+    const r = new FileReader();
+    r.onload = () => { pendingImage = r.result; $("img-preview").style.backgroundImage = `url('${r.result}')`; $("f-remove-image").checked = false; };
+    r.readAsDataURL(f);
+  };
+
+  function openModal(p) {
+    $("product-form").reset(); pendingImage = null; $("modal-msg").style.display = "none";
+    document.querySelectorAll(".swatch-choice").forEach((s) => s.classList.remove("selected"));
+    $("personalize-box").style.display = "none"; $("p-options-row").style.display = "none";
+    $("img-preview").style.backgroundImage = "";
+    if (p) {
+      $("modal-title").textContent = "Edit Product"; $("f-id").value = p.id;
+      $("f-name").value = p.name; $("f-category").value = p.category; $("f-price").value = p.price; $("f-stock").value = p.stock;
+      $("f-maker").value = p.maker || ""; $("f-tag").value = p.tag || ""; $("f-short").value = p.short || ""; $("f-desc").value = p.desc || "";
+      $("f-swatch").value = p.swatch;
+      if (p.image) $("img-preview").style.backgroundImage = `url('${p.image}')`;
+      const f = p.personalize && p.personalize[0];
+      if (f) {
+        $("f-personalizable").checked = true; $("personalize-box").style.display = "block";
+        $("f-p-label").value = f.label; $("f-p-type").value = f.type;
+        if (f.type === "select") { $("p-options-row").style.display = "flex"; $("f-p-options").value = (f.options || []).join(", "); }
+      }
+      const m = [...document.querySelectorAll(".swatch-choice")].find((el) => el.style.background.replace(/\s/g, "") === p.swatch.replace(/\s/g, ""));
+      if (m) m.classList.add("selected");
+    } else {
+      $("modal-title").textContent = "Add Product"; $("f-id").value = "";
+      document.querySelector(".swatch-choice").classList.add("selected"); $("f-swatch").value = SWATCHES[0];
+    }
+    $("modal-overlay").classList.add("open");
+  }
+  const closeModal = () => $("modal-overlay").classList.remove("open");
+  $("open-add-modal").onclick = () => openModal(null);
+  $("modal-cancel").onclick = closeModal;
+  $("modal-overlay").addEventListener("click", (e) => { if (e.target === $("modal-overlay")) closeModal(); });
+
+  $("product-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = $("f-id").value, btn = $("modal-save");
+    const body = {
+      name: $("f-name").value, category: $("f-category").value, price: $("f-price").value, stock: $("f-stock").value,
+      maker: $("f-maker").value, tag: $("f-tag").value, swatch: $("f-swatch").value, short: $("f-short").value, desc: $("f-desc").value,
+      personalize: [],
+    };
+    if ($("f-personalizable").checked && $("f-p-label").value.trim()) {
+      const type = $("f-p-type").value;
+      body.personalize = [{ label: $("f-p-label").value, type, placeholder: "", options: type === "select" ? $("f-p-options").value.split(",") : undefined }];
+    }
+    if (pendingImage) body.imageData = pendingImage;
+    else if (id && $("f-remove-image").checked) body.removeImage = true;
+    btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      await api(id ? `/admin/products/${encodeURIComponent(id)}` : "/admin/products", { method: id ? "PUT" : "POST", body });
+      closeModal(); await refreshProducts(); flash(id ? "Product updated." : "Product added.", true);
+    } catch (ex) {
+      if (ex.status === 401) { closeModal(); showGate(); }
+      else { $("modal-msg").textContent = ex.message; $("modal-msg").style.display = "block"; }
+    } finally { btn.disabled = false; btn.textContent = "Save Product"; }
+  });
+
+  // ---------- orders ----------
+  const STATUSES = ["new", "paid", "shipped", "completed", "cancelled"];
+  function renderOrders() {
+    const n = ORDERS.filter((o) => o.status === "new").length;
+    $("orders-new").textContent = n ? `(${n} new)` : "";
+    const body = $("orders-body");
+    if (!ORDERS.length) { body.innerHTML = '<tr class="empty-row"><td colspan="6">No orders yet — they\'ll appear here when customers check out.</td></tr>'; return; }
+    body.innerHTML = ORDERS.map((o) => {
+      const units = o.items.reduce((s, l) => s + l.qty, 0);
+      const lines = o.items.map((l) => {
+        const pers = Object.entries(l.personalization || {}).filter(([k, v]) => v).map(([k, v]) => `${esc(k)}: ${esc(v)}`).join("; ");
+        return `${l.qty} × ${esc(l.name)} (${money(l.price)})${pers ? " — " + pers : ""}`;
+      }).join("<br>");
+      const c = o.customer;
+      return `<tr>
+        <td><div class="row-name">${esc(o.id)}</div><div class="row-id">${new Date(o.createdAt).toLocaleString()}</div></td>
+        <td>${esc(c.name)}<div class="row-id">${esc(c.email)}</div></td>
+        <td>${units} item${units !== 1 ? "s" : ""}</td><td><strong>${money(o.total)}</strong></td>
+        <td><select class="status-select" data-status="${esc(o.id)}">${STATUSES.map((s) => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+        <td><button class="icon-btn" data-toggle="${esc(o.id)}">Details</button></td></tr>
+        <tr class="order-detail" id="detail-${esc(o.id)}" style="display:none;"><td colspan="6">
+          <strong>Items</strong><br>${lines}<br><br>
+          <strong>Ship to</strong><br>${esc(c.name)}, ${esc(c.address)}, ${esc(c.city)} ${esc(c.zip)}${c.phone ? "<br>Phone: " + esc(c.phone) : ""}${c.notes ? "<br>Note: " + esc(c.notes) : ""}<br>
+          <span style="color:#8a7a80;">Subtotal ${money(o.subtotal)} · Shipping ${o.shipping ? money(o.shipping) : "Free"}</span></td></tr>`;
+    }).join("");
+    body.querySelectorAll("[data-toggle]").forEach((b) => b.onclick = () => { const r = document.getElementById("detail-" + b.dataset.toggle); r.style.display = r.style.display === "none" ? "table-row" : "none"; });
+    body.querySelectorAll("[data-status]").forEach((s) => s.onchange = async () => {
+      try { await api(`/admin/orders/${encodeURIComponent(s.dataset.status)}`, { method: "PATCH", body: { status: s.value } }); await loadAll(); flash("Order updated.", true); }
+      catch (e) { handleErr(e); loadAll(); }
+    });
+  }
+</script>
+</body>
+</html>
